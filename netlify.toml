@@ -1,0 +1,309 @@
+# Netlify config — Gallardo Chiropractic (https://drthomasgallardo.com)
+# No build step: this folder is published exactly as-is.
+# Spanish is the default language at "/"; English lives under "/en/".
+# Pretty URLs (/nosotros -> /nosotros/index.html) resolve automatically.
+
+[build]
+  publish = "."
+  command = ""
+
+# --- Typo domain -> canonical domain (intentional old-domain reference) ---
+# drtomasgallardo.com (no "h") is a typo/secondary domain. If it is attached to
+# this site as a domain alias, any request on it permanently redirects to the
+# same path on the canonical https://drthomasgallardo.com. The rules match only
+# the typo hosts, so they cannot loop. These must stay ABOVE the catch-all 404
+# rule at the bottom of this file. (Netlify's own "primary domain" setting does
+# the same thing at the platform level; these rules make it explicit and
+# path-preserving even if that setting is changed.)
+[[redirects]]
+  from = "https://drtomasgallardo.com/*"
+  to = "https://drthomasgallardo.com/:splat"
+  status = 301
+  force = true
+[[redirects]]
+  from = "https://www.drtomasgallardo.com/*"
+  to = "https://drthomasgallardo.com/:splat"
+  status = 301
+  force = true
+
+# --- Appointment form ---
+# The callback form on /solicitar-cita/ and /en/request-appointment/ uses Netlify
+# Forms (name + data-netlify="true" + honeypot). Netlify auto-detects it from the
+# served HTML — no config needed here. AFTER DEPLOY: in the Netlify dashboard,
+# Site settings > Forms > Form notifications, add the email notifications described
+# in SITE_README.md "After deploy" for both "cita-basica" and "appointment-basic".
+
+# --- Icons browsers auto-request ---
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/assets/img/favicon-32.png"
+  status = 200
+[[redirects]]
+  from = "/apple-touch-icon.png"
+  to = "/assets/img/apple-touch-icon.png"
+  status = 200
+[[redirects]]
+  from = "/apple-touch-icon-precomposed.png"
+  to = "/assets/img/apple-touch-icon.png"
+  status = 200
+
+# --- 301s from the earlier draft URL scheme to the new Spanish-first slugs ---
+# Old English pages -> new English pages (keep the visitor's language).
+[[redirects]]
+  from = "/about.html"
+  to = "/en/about/"
+  status = 301
+[[redirects]]
+  from = "/appointment-request.html"
+  to = "/en/request-appointment/"
+  status = 301
+[[redirects]]
+  from = "/auto-accident-chiropractic.html"
+  to = "/en/auto-accident-chiropractor-san-jose/"
+  status = 301
+[[redirects]]
+  from = "/back-pain.html"
+  to = "/en/back-pain/"
+  status = 301
+[[redirects]]
+  from = "/chiropractic-services.html"
+  to = "/en/services/"
+  status = 301
+[[redirects]]
+  from = "/contact.html"
+  to = "/en/contact/"
+  status = 301
+[[redirects]]
+  from = "/meet-the-team.html"
+  to = "/en/team/"
+  status = 301
+[[redirects]]
+  from = "/neck-pain.html"
+  to = "/en/neck-pain/"
+  status = 301
+[[redirects]]
+  from = "/new-patients.html"
+  to = "/en/new-patients/"
+  status = 301
+
+# --- Legacy URLs from the previous website (still indexed by Google) ---
+# The old site was English-only, so these go to the English equivalents. Each has a
+# clear current replacement; legacy URLs with no real equivalent are intentionally NOT
+# redirected (see WEBSITE_RESUME_STATUS.md). Netlify matches a path with or without a
+# trailing slash; both forms are listed explicitly so the behavior never depends on that.
+# Keep this block ABOVE the catch-all 404 rule at the bottom of the file.
+# old doctor/bio page
+[[redirects]]
+  from = "/meet-the-doctor"
+  to = "/en/about/"
+  status = 301
+[[redirects]]
+  from = "/meet-the-doctor/"
+  to = "/en/about/"
+  status = 301
+# old contact page
+[[redirects]]
+  from = "/contact-us"
+  to = "/en/contact/"
+  status = 301
+[[redirects]]
+  from = "/contact-us/"
+  to = "/en/contact/"
+  status = 301
+# old contact page
+[[redirects]]
+  from = "/contact"
+  to = "/en/contact/"
+  status = 301
+[[redirects]]
+  from = "/contact/"
+  to = "/en/contact/"
+  status = 301
+# old new-patient page
+[[redirects]]
+  from = "/new-patients"
+  to = "/en/new-patients/"
+  status = 301
+[[redirects]]
+  from = "/new-patients/"
+  to = "/en/new-patients/"
+  status = 301
+# old sports page
+[[redirects]]
+  from = "/sports-injury"
+  to = "/en/sports-injuries/"
+  status = 301
+[[redirects]]
+  from = "/sports-injury/"
+  to = "/en/sports-injuries/"
+  status = 301
+# old 'machine therapy' bucket -> technology overview (each machine has its own page)
+[[redirects]]
+  from = "/machine-therapy"
+  to = "/en/technology/"
+  status = 301
+[[redirects]]
+  from = "/machine-therapy/"
+  to = "/en/technology/"
+  status = 301
+# no standalone massage page; massage is listed on the services overview
+[[redirects]]
+  from = "/chiropractic-massage-therapy"
+  to = "/en/services/"
+  status = 301
+[[redirects]]
+  from = "/chiropractic-massage-therapy/"
+  to = "/en/services/"
+  status = 301
+# old services page
+[[redirects]]
+  from = "/services"
+  to = "/en/services/"
+  status = 301
+[[redirects]]
+  from = "/services/"
+  to = "/en/services/"
+  status = 301
+# old "Common Chiropractic Conditions" page (an overview of conditions treated; the
+# new equivalent is the services overview, which lists neck, back, auto and sports care)
+[[redirects]]
+  from = "/common-chiropractic-conditions"
+  to = "/en/services/"
+  status = 301
+[[redirects]]
+  from = "/common-chiropractic-conditions/"
+  to = "/en/services/"
+  status = 301
+# old "Auto Injury" page -> auto accident page
+[[redirects]]
+  from = "/auto-injury"
+  to = "/en/auto-accident-chiropractor-san-jose/"
+  status = 301
+[[redirects]]
+  from = "/auto-injury/"
+  to = "/en/auto-accident-chiropractor-san-jose/"
+  status = 301
+# More legacy URLs seen as GA4 landing pages (Oct 2026 audit). Only clear equivalents.
+# Deliberately NOT redirected until the office confirms the service exists:
+# /testimonials/page, /case-studies, /cupping-therapy, /ostheopathic-manipulation,
+# /vertigo-dizziness-and-balance-disorders. Scanner paths (/cpanel, /content/...) stay 404.
+[[redirects]]
+  from = "/about"
+  to = "/en/about/"
+  status = 301
+[[redirects]]
+  from = "/about/"
+  to = "/en/about/"
+  status = 301
+[[redirects]]
+  from = "/our-team"
+  to = "/en/team/"
+  status = 301
+[[redirects]]
+  from = "/our-team/"
+  to = "/en/team/"
+  status = 301
+[[redirects]]
+  from = "/meet-the-team"
+  to = "/en/team/"
+  status = 301
+[[redirects]]
+  from = "/meet-the-team/"
+  to = "/en/team/"
+  status = 301
+[[redirects]]
+  from = "/x-rays"
+  to = "/en/digital-x-ray-san-jose/"
+  status = 301
+[[redirects]]
+  from = "/x-rays/"
+  to = "/en/digital-x-ray-san-jose/"
+  status = 301
+# old English homepage file name -> English homepage (the old site was English-only)
+[[redirects]]
+  from = "/index.php"
+  to = "/en/"
+  status = 301
+# old adjustments page -> services overview (adjustments are listed there)
+[[redirects]]
+  from = "/adjustments-and-manipulation"
+  to = "/en/services/"
+  status = 301
+[[redirects]]
+  from = "/adjustments-and-manipulation/"
+  to = "/en/services/"
+  status = 301
+
+# Google still has the old pages indexed on the www host. Without these, a www request
+# redirects to the apex host first and only then to the new page (two hops). These send
+# the three old pages that rank straight to their final URL in one 301. They only match
+# the www host, so they cannot loop with the rules above.
+[[redirects]]
+  from = "https://www.drthomasgallardo.com/sports-injury"
+  to = "https://drthomasgallardo.com/en/sports-injuries/"
+  status = 301
+[[redirects]]
+  from = "https://www.drthomasgallardo.com/common-chiropractic-conditions"
+  to = "https://drthomasgallardo.com/en/services/"
+  status = 301
+[[redirects]]
+  from = "https://www.drthomasgallardo.com/auto-injury"
+  to = "https://drthomasgallardo.com/en/auto-accident-chiropractor-san-jose/"
+  status = 301
+
+# Old Spanish pages (/es/*) -> new Spanish root slugs.
+[[redirects]]
+  from = "/es/"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/es/about.html"
+  to = "/nosotros/"
+  status = 301
+[[redirects]]
+  from = "/es/appointment-request.html"
+  to = "/solicitar-cita/"
+  status = 301
+[[redirects]]
+  from = "/es/auto-accident-chiropractic.html"
+  to = "/accidentes-de-auto/"
+  status = 301
+[[redirects]]
+  from = "/es/back-pain.html"
+  to = "/dolor-de-espalda/"
+  status = 301
+[[redirects]]
+  from = "/es/chiropractic-services.html"
+  to = "/servicios/"
+  status = 301
+[[redirects]]
+  from = "/es/contact.html"
+  to = "/contacto/"
+  status = 301
+[[redirects]]
+  from = "/es/meet-the-team.html"
+  to = "/equipo/"
+  status = 301
+[[redirects]]
+  from = "/es/neck-pain.html"
+  to = "/dolor-de-cuello/"
+  status = 301
+[[redirects]]
+  from = "/es/new-patients.html"
+  to = "/nuevos-pacientes/"
+  status = 301
+[[redirects]]
+  from = "/es/*"
+  to = "/"
+  status = 301
+
+# --- Custom 404 (real files always win over this) ---
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

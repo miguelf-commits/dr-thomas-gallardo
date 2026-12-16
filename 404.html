@@ -6,6 +6,9 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Healthcare site: no remarketing or ad personalization (stops Google Ads audience
+  // and remarketing hits; GA4 measurement is unaffected). Must stay before any config.
+  gtag('consent', 'default', { ad_personalization: 'denied' });
   gtag('js', new Date());
 
   gtag('config', 'G-XQGCCD4Q62', { page_type: '404' });
@@ -16,18 +19,7 @@
   // clinic number stays in the HTML for everyone else and whenever Google does not.
   // groups: 'google_ads' keeps the existing GA4 events (phone_click, generate_lead, ...)
   // going to GA4 only; events without send_to stay in the 'default' group.
-  // Healthcare URL review: page paths and titles here can describe a condition
-  // (e.g. /dolor-de-espalda/), so Google Ads gets only the site root, a generic title
-  // and the referring site's origin. Only ad click IDs (gclid/gbraid/wbraid) are kept
-  // so calls can still be attributed. GA4 above is unchanged.
-  var ADS_PAGE = (function () {
-    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
-    ['gclid', 'gbraid', 'wbraid', 'gad_source', 'gad_campaignid'].forEach(function (k) { if (q.has(k)) keep.set(k, q.get(k)); });
-    var ref = ''; try { ref = document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch (e) {}
-    var s = keep.toString();
-    return { page_location: location.origin + '/' + (s ? '?' + s : ''), page_referrer: ref, page_title: 'Gallardo Chiropractic' };
-  })();
-  gtag('config', 'AW-18637231762', Object.assign({ groups: 'google_ads', allow_ad_personalization_signals: false }, ADS_PAGE));
+  gtag('config', 'AW-18637231762', { groups: 'google_ads', allow_ad_personalization_signals: false });
   (function () {
     var CLINIC = '(408) 258-3200', CLINIC_TEL = 'tel:+14082583200';
     var SEND_TO = 'AW-18637231762/oF4rCMXlrs0dEJKt9rZF';
@@ -47,7 +39,7 @@
       };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
     }
-    gtag('config', SEND_TO, Object.assign({ groups: 'google_ads', allow_ad_personalization_signals: false, phone_conversion_number: CLINIC, phone_conversion_callback: swap }, ADS_PAGE));
+    gtag('config', SEND_TO, { groups: 'google_ads', allow_ad_personalization_signals: false, phone_conversion_number: CLINIC, phone_conversion_callback: swap });
   })();
   (function () {
     var ref = '';

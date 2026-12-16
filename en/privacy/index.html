@@ -6,9 +6,41 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Healthcare site: no remarketing or ad personalization (stops Google Ads audience
+  // and remarketing hits; GA4 measurement is unaffected). Must stay before any config.
+  gtag('consent', 'default', { ad_personalization: 'denied' });
   gtag('js', new Date());
 
   gtag('config', 'G-XQGCCD4Q62');
+  // Google Ads (AW-18637231762), website call conversions ONLY. Shares the gtag.js
+  // loader above (no second Google tag). Healthcare site: no remarketing or ad
+  // personalization, no enhanced conversions, and no form, name, phone or health data
+  // is ever sent. Google may swap in a forwarding number for visitors from an ad; the
+  // clinic number stays in the HTML for everyone else and whenever Google does not.
+  // groups: 'google_ads' keeps the existing GA4 events (phone_click, generate_lead, ...)
+  // going to GA4 only; events without send_to stay in the 'default' group.
+  gtag('config', 'AW-18637231762', { groups: 'google_ads', allow_ad_personalization_signals: false });
+  (function () {
+    var CLINIC = '(408) 258-3200', CLINIC_TEL = 'tel:+14082583200';
+    var SEND_TO = 'AW-18637231762/oF4rCMXlrs0dEJKt9rZF';
+    function swap(formatted, mobile) {
+      if (!formatted || !mobile) return;
+      var digits = String(mobile).replace(/[^0-9]/g, '');
+      if (digits.length === 10) digits = '1' + digits;
+      if (digits.length !== 11) return;
+      var apply = function () {
+        document.querySelectorAll('a[href="' + CLINIC_TEL + '"]').forEach(function (a) { a.setAttribute('href', 'tel:+' + digits); });
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) {
+          if (n.nodeValue.indexOf(CLINIC) === -1) continue;
+          if (n.parentNode.closest('script,style,noscript,textarea')) continue;
+          n.nodeValue = n.nodeValue.split(CLINIC).join(formatted);
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+    }
+    gtag('config', SEND_TO, { groups: 'google_ads', allow_ad_personalization_signals: false, phone_conversion_number: CLINIC, phone_conversion_callback: swap });
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,7 +238,7 @@
   <div class="container">
     <div class="measure">
       <h1>Privacy policy</h1>
-      <p class="form-note">Last updated: September 2026.</p>
+      <p class="form-note">Last updated: December 2026.</p>
       <p>This website (drthomasgallardo.com) is operated by <strong>Gallardo Chiropractic, Inc.</strong> This policy covers only this website: what it collects and how it's used.</p>
       <div class="callout callout--note">
         <h3 class="mt-0" style="font-size:1.05rem">This is not the office's Notice of Privacy Practices</h3>
@@ -216,6 +248,7 @@
       <p>The "Request an appointment" page does not yet accept online requests. For now, the way to book is by calling our office at <a href="tel:+14082583200" data-analytics="phone_click">(408) 258-3200</a>. Before we turn on online submission, it will go to an approved system with proper access controls and privacy protections for patient information, not the office's public email address.</p>
       <h2>Information collected automatically</h2>
       <p>This site uses <strong>Google Analytics 4</strong> to understand, in aggregate, how the site is used (page views, clicks on call and appointment buttons, browser and device type). Google may collect this data under its own policies. We do not send Google your name, phone number, email, date of birth, or any medical or health information, and nothing you type into a form is used in analytics. Analytics does not load on the confirmation pages or on the internal form-review page.</p>
+      <p>We also use <strong>Google Ads</strong> to measure whether our ads lead to phone calls. If you reach this site by clicking one of our Google ads, Google may show you a different phone number that forwards to our office's regular number. Google Ads then records the call's date, time and duration and your phone's area code, so we can tell whether the ad led to a call. Visitors who don't come from an ad always see our regular number. We have turned off ad personalization and remarketing for this site: we don't use your visit to show you ads later, and we don't build audiences of visitors. To measure calls, Google Ads receives the address and title of the page you are viewing and basic browser information, like any website tag. We never send Google your name, health information, appointment details, or anything you type into a form. Google Ads also does not load on the confirmation pages.</p>
       <h2>Sharing</h2>
       <p>We do not sell your information. Form submissions are delivered to office staff to follow up on your request.</p>
       <h2>Third-party map and content</h2>

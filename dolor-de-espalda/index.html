@@ -6,9 +6,41 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Healthcare site: no remarketing or ad personalization (stops Google Ads audience
+  // and remarketing hits; GA4 measurement is unaffected). Must stay before any config.
+  gtag('consent', 'default', { ad_personalization: 'denied' });
   gtag('js', new Date());
 
   gtag('config', 'G-XQGCCD4Q62');
+  // Google Ads (AW-18637231762), website call conversions ONLY. Shares the gtag.js
+  // loader above (no second Google tag). Healthcare site: no remarketing or ad
+  // personalization, no enhanced conversions, and no form, name, phone or health data
+  // is ever sent. Google may swap in a forwarding number for visitors from an ad; the
+  // clinic number stays in the HTML for everyone else and whenever Google does not.
+  // groups: 'google_ads' keeps the existing GA4 events (phone_click, generate_lead, ...)
+  // going to GA4 only; events without send_to stay in the 'default' group.
+  gtag('config', 'AW-18637231762', { groups: 'google_ads', allow_ad_personalization_signals: false });
+  (function () {
+    var CLINIC = '(408) 258-3200', CLINIC_TEL = 'tel:+14082583200';
+    var SEND_TO = 'AW-18637231762/oF4rCMXlrs0dEJKt9rZF';
+    function swap(formatted, mobile) {
+      if (!formatted || !mobile) return;
+      var digits = String(mobile).replace(/[^0-9]/g, '');
+      if (digits.length === 10) digits = '1' + digits;
+      if (digits.length !== 11) return;
+      var apply = function () {
+        document.querySelectorAll('a[href="' + CLINIC_TEL + '"]').forEach(function (a) { a.setAttribute('href', 'tel:+' + digits); });
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+        while ((n = w.nextNode())) {
+          if (n.nodeValue.indexOf(CLINIC) === -1) continue;
+          if (n.parentNode.closest('script,style,noscript,textarea')) continue;
+          n.nodeValue = n.nodeValue.split(CLINIC).join(formatted);
+        }
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply); else apply();
+    }
+    gtag('config', SEND_TO, { groups: 'google_ads', allow_ad_personalization_signals: false, phone_conversion_number: CLINIC, phone_conversion_callback: swap });
+  })();
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

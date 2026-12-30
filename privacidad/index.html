@@ -17,7 +17,7 @@
   // personalization, no enhanced conversions, and no form, name, phone or health data
   // is ever sent. Google may swap in a forwarding number for visitors from an ad; the
   // clinic number stays in the HTML for everyone else and whenever Google does not.
-  // groups: 'google_ads' keeps the existing GA4 events (phone_click, generate_lead, ...)
+  // groups: 'google_ads' keeps the existing GA4 events (phone_click, text_click, ...)
   // going to GA4 only; events without send_to stay in the 'default' group.
   gtag('config', 'AW-18637231762', { groups: 'google_ads', allow_ad_personalization_signals: false });
   (function () {
@@ -66,7 +66,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=e4cce5710c">
+<link rel="stylesheet" href="/assets/css/styles.css?v=b87bf456c1">
 
 <script type="application/ld+json">
 {
@@ -188,7 +188,8 @@
     <div class="header-actions">
       <a class="header-phone" href="tel:+14082583200" data-analytics="phone_click">(408) 258-3200</a>
       <a class="lang-switch lang-switch--alt" href="/en/privacy/" lang="en" hreflang="en" data-analytics="language_switch">English</a>
-      <a class="btn btn--primary header-cta" href="/solicitar-cita/" data-analytics="appointment_click">Programar una Cita</a>
+      <a class="btn btn--primary header-cta" href="tel:+14082583200" data-analytics="phone_click">Llamar a la Oficina</a>
+      <a class="btn btn--secondary header-cta" href="sms:+14082583200" data-analytics="text_click">Enviar Texto</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle__bars" aria-hidden="true"></span>Menú
       </button>
@@ -221,7 +222,8 @@
         <li><a href="/nuevos-pacientes/">Nuevos Pacientes</a></li>
         <li><a href="/contacto/">Contacto</a></li>
       </ul>
-      <a class="btn btn--primary" href="/solicitar-cita/" data-analytics="appointment_click">Programar una Cita</a>
+      <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Llamar a la Oficina</a>
+      <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Enviar Texto</a>
     </nav>
   </div>
 </header>
@@ -245,12 +247,12 @@
         <p class="mb-0">La información médica que la oficina maneja como parte de su atención se rige por el <strong>Aviso de Prácticas de Privacidad</strong> (Notice of Privacy Practices) del consultorio, un documento distinto exigido por la ley federal de salud (HIPAA), con su propia fecha de vigencia. Ese aviso no se sustituye por esta página; puede solicitarlo directamente en el consultorio.</p>
       </div>
       <h2>Información que usted nos envía</h2>
-      <p>La página de "Solicitar una cita" todavía no acepta solicitudes en línea; por ahora, la forma de agendar es llamando a nuestra oficina al <a href="tel:+14082583200" data-analytics="phone_click">(408) 258-3200</a>. Antes de activar el envío en línea, usaremos un sistema aprobado con los controles de acceso y privacidad adecuados para información de pacientes, no el correo público de la oficina.</p>
+      <p>Este sitio web no tiene formularios ni acepta solicitudes en línea. Para agendar, llame a nuestra oficina al <a href="tel:+14082583200" data-analytics="phone_click">(408) 258-3200</a> o use el botón <a href="sms:+14082583200" data-analytics="text_click">Enviar Texto</a>. Las llamadas y los mensajes van de su teléfono a nuestra oficina, no pasan por este sitio web.</p>
       <h2>Información recopilada automáticamente</h2>
-      <p>Este sitio usa <strong>Google Analytics 4</strong> para entender, de forma agregada, cómo se usa el sitio (páginas vistas, clics en botones de llamada y de cita, tipo de navegador y dispositivo). Google puede recopilar estos datos según sus propias políticas. No enviamos a Google su nombre, teléfono, correo, fecha de nacimiento ni ninguna información médica o de salud, y nada de lo que escribe en un formulario se usa en la analítica. La analítica no se carga en las páginas de confirmación ni en la página interna de revisión del formulario.</p>
-      <p>También usamos <strong>Google Ads</strong> para medir si nuestros anuncios generan llamadas. Si llega a este sitio al hacer clic en uno de nuestros anuncios de Google, es posible que Google le muestre un número de teléfono distinto que desvía la llamada al número habitual de nuestra oficina. Así Google Ads registra la fecha, la hora y la duración de la llamada y el código de área de su teléfono, para saber si el anuncio produjo una llamada. Quien no llega desde un anuncio ve siempre nuestro número habitual. Desactivamos la personalización de anuncios y el remarketing para este sitio: no usamos su visita para mostrarle anuncios después ni creamos audiencias de visitantes. Para medir las llamadas, Google Ads recibe la dirección y el título de la página que usted está viendo e información básica del navegador, como cualquier etiqueta de un sitio web. Nunca enviamos a Google su nombre, información de salud, detalles de citas ni nada de lo que escribe en un formulario. Google Ads tampoco se carga en las páginas de confirmación.</p>
+      <p>Este sitio usa <strong>Google Analytics 4</strong> para entender, de forma agregada, cómo se usa el sitio (páginas vistas, clics en botones de llamada y de mensaje de texto, tipo de navegador y dispositivo). Google puede recopilar estos datos según sus propias políticas. No enviamos a Google su nombre, teléfono, correo, fecha de nacimiento ni ninguna información médica o de salud.</p>
+      <p>También usamos <strong>Google Ads</strong> para medir si nuestros anuncios generan llamadas. Si llega a este sitio al hacer clic en uno de nuestros anuncios de Google, es posible que Google le muestre un número de teléfono distinto que desvía la llamada al número habitual de nuestra oficina. Así Google Ads registra la fecha, la hora y la duración de la llamada y el código de área de su teléfono, para saber si el anuncio produjo una llamada. Quien no llega desde un anuncio ve siempre nuestro número habitual, y el botón Enviar Texto siempre usa nuestro número habitual. Desactivamos la personalización de anuncios y el remarketing para este sitio: no usamos su visita para mostrarle anuncios después ni creamos audiencias de visitantes. Para medir las llamadas, Google Ads recibe la dirección y el título de la página que usted está viendo e información básica del navegador, como cualquier etiqueta de un sitio web. Nunca enviamos a Google su nombre, información de salud ni detalles de citas.</p>
       <h2>Compartir información</h2>
-      <p>No vendemos su información. La información del formulario se entrega al personal de la oficina para dar seguimiento a su solicitud.</p>
+      <p>No vendemos su información.</p>
       <h2>Mapa y contenido de terceros</h2>
       <p>La página de contacto incluye un mapa de Google. Al cargarlo, Google puede recopilar datos según sus propias políticas.</p>
       <h2>Contacto</h2>
@@ -320,8 +322,9 @@
           <li>Lun / Mié / Vie: 8:00&ndash;12:00, 15:00&ndash;18:00</li>
           <li>Mar / Jue: 8:00&ndash;12:00</li>
         </ul>
-        <p class="mb-0" style="margin-top:1rem">
-          <a class="btn btn--primary" href="/solicitar-cita/" data-analytics="appointment_click">Programar una Cita</a>
+        <p class="mb-0 btn-row" style="margin-top:1rem">
+          <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Llamar a la Oficina</a>
+          <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Enviar Texto</a>
         </p>
       </div>
     </div>
@@ -340,9 +343,9 @@
   </div>
 </footer>
 <div class="sticky-call">
-  <a class="btn btn--secondary" href="tel:+14082583200" data-analytics="phone_click">Llamar</a>
-  <a class="btn btn--primary" href="/solicitar-cita/" data-analytics="appointment_click">Solicitar cita</a>
+  <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Llamar a la Oficina</a>
+  <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Enviar Texto</a>
 </div>
-<script src="/assets/js/main.js?v=7df31458e6" defer></script>
+<script src="/assets/js/main.js?v=afb80edafc" defer></script>
 </body>
 </html>

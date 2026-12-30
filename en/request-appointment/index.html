@@ -17,7 +17,7 @@
   // personalization, no enhanced conversions, and no form, name, phone or health data
   // is ever sent. Google may swap in a forwarding number for visitors from an ad; the
   // clinic number stays in the HTML for everyone else and whenever Google does not.
-  // groups: 'google_ads' keeps the existing GA4 events (phone_click, generate_lead, ...)
+  // groups: 'google_ads' keeps the existing GA4 events (phone_click, text_click, ...)
   // going to GA4 only; events without send_to stay in the 'default' group.
   gtag('config', 'AW-18637231762', { groups: 'google_ads', allow_ad_personalization_signals: false });
   (function () {
@@ -45,7 +45,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Request an Appointment | Gallardo Chiropractic San Jose</title>
-<meta name="description" content="Request an appointment with Dr. Thomas Gallardo in San Jose by calling our office. Bilingual office. Call (408) 258-3200.">
+<meta name="description" content="Request an appointment with Dr. Thomas Gallardo in San Jose by calling or texting our office. Bilingual office. Call (408) 258-3200.">
 <link rel="canonical" href="https://drthomasgallardo.com/en/request-appointment/">
 <link rel="alternate" hreflang="es-US" href="https://drthomasgallardo.com/solicitar-cita/">
 <link rel="alternate" hreflang="en-US" href="https://drthomasgallardo.com/en/request-appointment/">
@@ -54,7 +54,7 @@
 <meta property="og:site_name" content="Gallardo Chiropractic">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Request an Appointment | Gallardo Chiropractic San Jose">
-<meta property="og:description" content="Request an appointment with Dr. Thomas Gallardo in San Jose by calling our office. Bilingual office. Call (408) 258-3200.">
+<meta property="og:description" content="Request an appointment with Dr. Thomas Gallardo in San Jose by calling or texting our office. Bilingual office. Call (408) 258-3200.">
 <meta property="og:url" content="https://drthomasgallardo.com/en/request-appointment/">
 <meta property="og:image" content="https://drthomasgallardo.com/assets/img/og-default.png">
 <meta property="og:image:width" content="1200">
@@ -66,7 +66,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=e4cce5710c">
+<link rel="stylesheet" href="/assets/css/styles.css?v=b87bf456c1">
 
 <script type="application/ld+json">
 {
@@ -188,7 +188,8 @@
     <div class="header-actions">
       <a class="header-phone" href="tel:+14082583200" data-analytics="phone_click">(408) 258-3200</a>
       <a class="lang-switch lang-switch--alt" href="/solicitar-cita/" lang="es" hreflang="es" data-analytics="language_switch">Español</a>
-      <a class="btn btn--primary header-cta" href="/en/request-appointment/" data-analytics="appointment_click">Request an Appointment</a>
+      <a class="btn btn--primary header-cta" href="tel:+14082583200" data-analytics="phone_click">Call Office</a>
+      <a class="btn btn--secondary header-cta" href="sms:+14082583200" data-analytics="text_click">Text Office</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
         <span class="nav-toggle__bars" aria-hidden="true"></span>Menu
       </button>
@@ -221,7 +222,8 @@
         <li><a href="/en/new-patients/">New Patients</a></li>
         <li><a href="/en/contact/">Contact</a></li>
       </ul>
-      <a class="btn btn--primary" href="/en/request-appointment/" data-analytics="appointment_click">Request an Appointment</a>
+      <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Call Office</a>
+      <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Text Office</a>
     </nav>
   </div>
 </header>
@@ -238,31 +240,14 @@
   <div class="container grid grid--2" style="align-items:start;gap:2.5rem">
     <div>
       <p class="eyebrow">Request an appointment</p>
-      <h1>Call to request an appointment</h1>
+      <h1>Call or text to request an appointment</h1>
       <p class="lead">Our team can help you arrange your visit and answer questions about getting started.</p>
-      <p><a class="btn btn--primary btn--lg" href="tel:+14082583200" data-analytics="phone_click">Call (408) 258-3200</a></p>
+      <p class="btn-row"><a class="btn btn--primary btn--lg" href="tel:+14082583200" data-analytics="phone_click">Call Office (408) 258-3200</a>
+      <a class="btn btn--secondary btn--lg" href="sms:+14082583200" data-analytics="text_click">Text Office</a></p>
       <div class="callout callout--note" style="margin-top:1.25rem">
         <p class="mb-0"><strong>This is not for emergencies.</strong> If you have a medical emergency, call 911.</p>
       </div>
 
-      <div class="card" style="margin-top:1.5rem">
-        <h2 class="mt-0" style="font-size:1.15rem">Or request a callback</h2>
-        <p class="form-note" style="margin-top:0">We only ask for your name and phone number. This isn't a medical history or a confirmed appointment; our team calls you to coordinate.</p>
-        <form name="appointment-basic" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/en/thank-you/" data-analytics-submit="generate_lead">
-          <input type="hidden" name="form-name" value="appointment-basic">
-          <p hidden><label>Don't fill this in: <input name="bot-field"></label></p>
-          <div class="form-field">
-            <label for="cb_name">Full name <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="cb_name" name="name" autocomplete="name" placeholder="e.g. Maria Lopez" required>
-          </div>
-          <div class="form-field">
-            <label for="cb_phone">Phone <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="cb_phone" name="phone" autocomplete="tel" placeholder="e.g. (408) 555-0148" required>
-          </div>
-          <button type="submit" class="btn btn--primary btn--block">Send</button>
-          <p class="form-status form-status--error" data-form-error role="alert" hidden>We couldn't send your request. Please try again or call us at (408) 258-3200.</p>
-        </form>
-      </div>
     </div>
 
     <div class="stack">
@@ -339,8 +324,9 @@
           <li>Mon / Wed / Fri: 8:00&ndash;12:00, 15:00&ndash;18:00</li>
           <li>Tue / Thu: 8:00&ndash;12:00</li>
         </ul>
-        <p class="mb-0" style="margin-top:1rem">
-          <a class="btn btn--primary" href="/en/request-appointment/" data-analytics="appointment_click">Request an Appointment</a>
+        <p class="mb-0 btn-row" style="margin-top:1rem">
+          <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Call Office</a>
+          <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Text Office</a>
         </p>
       </div>
     </div>
@@ -359,9 +345,9 @@
   </div>
 </footer>
 <div class="sticky-call">
-  <a class="btn btn--secondary" href="tel:+14082583200" data-analytics="phone_click">Call</a>
-  <a class="btn btn--primary" href="/en/request-appointment/" data-analytics="appointment_click">Request Appointment</a>
+  <a class="btn btn--primary" href="tel:+14082583200" data-analytics="phone_click">Call Office</a>
+  <a class="btn btn--secondary" href="sms:+14082583200" data-analytics="text_click">Text Office</a>
 </div>
-<script src="/assets/js/main.js?v=7df31458e6" defer></script>
+<script src="/assets/js/main.js?v=afb80edafc" defer></script>
 </body>
 </html>

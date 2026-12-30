@@ -26,13 +26,6 @@
   status = 301
   force = true
 
-# --- Appointment form ---
-# The callback form on /solicitar-cita/ and /en/request-appointment/ uses Netlify
-# Forms (name + data-netlify="true" + honeypot). Netlify auto-detects it from the
-# served HTML — no config needed here. AFTER DEPLOY: in the Netlify dashboard,
-# Site settings > Forms > Form notifications, add the email notifications described
-# in SITE_README.md "After deploy" for both "cita-basica" and "appointment-basic".
-
 # --- Icons browsers auto-request ---
 [[redirects]]
   from = "/favicon.ico"

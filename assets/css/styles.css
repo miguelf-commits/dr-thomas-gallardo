@@ -394,7 +394,7 @@ strong { font-weight: 650; }
   .primary-nav { display: none; order: 5; flex-basis: 100%; width: 100%; padding-bottom: 1rem; }
   .primary-nav.is-open { display: block; animation: navSlide .22s var(--ease); }
   .primary-nav > ul { display: block; }
-  .primary-nav .btn { margin-top: .85rem; width: 100%; }
+  .primary-nav .btn { display: flex; justify-content: center; margin-top: .85rem; width: 100%; color: #fff; border-bottom: 0; }
 }
 @keyframes navSlide {
   from { opacity: 0; transform: translateY(-6px); }
@@ -715,54 +715,7 @@ strong { font-weight: 650; }
 .hours th { font-family: var(--font-display); font-weight: 600; }
 .section--dark .hours th, .section--dark .hours td { border-color: rgba(255, 255, 255, .16); }
 
-/* ---------- Forms ---------- */
-.form-field { margin-bottom: 1.15rem; }
-.form-field label {
-  display: block;
-  font-family: var(--font-display);
-  font-weight: 600;
-  margin-bottom: .4rem;
-}
-.form-field .req { color: var(--c-accent-dark); }
-.form-field input,
-.form-field select,
-.form-field textarea {
-  width: 100%;
-  font: inherit;
-  color: #1F2937;
-  padding: .8rem .9rem;
-  border: 1.5px solid var(--c-line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--c-surface);
-  transition: border-color .15s var(--ease), box-shadow .15s var(--ease);
-}
-.form-field input::placeholder,
-.form-field textarea::placeholder { color: #767676; opacity: 1; }
-.form-field textarea { min-height: 140px; resize: vertical; }
-.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-  border-color: var(--c-primary);
-  outline: none;
-  box-shadow: var(--ring);
-}
-.form-field .optional-tag { color: var(--c-muted); font-weight: 500; }
 .form-note { font-size: .9rem; color: var(--c-muted); }
-.form-status {
-  margin-top: 1rem;
-  padding: .9rem 1.1rem;
-  border-radius: var(--radius-sm);
-  background: var(--c-primary-tint);
-  border: 1px solid rgba(19, 49, 79, .12);
-  font-weight: 600;
-  display: none;
-}
-.form-status.is-visible { display: block; }
-/* Error message on the live callback form: shown by removing its [hidden] attribute. */
-.form-status--error:not([hidden]) {
-  display: block;
-  background: #fdf0ee;
-  border-color: #c0392b;
-  color: #7a1f14;
-}
 
 /* ---------- FAQ ---------- */
 .faq details {
@@ -907,6 +860,10 @@ strong { font-weight: 650; }
   font-size: .84rem;
 }
 .footer-bottom p { margin-bottom: .3rem; }
+
+/* Outline on the dark footer: the solid secondary green blends into it. */
+.site-footer .btn--secondary { --btn-bg: transparent; border: 1.5px solid rgba(255, 255, 255, .6); }
+.site-footer .btn--secondary:hover { --btn-bg: rgba(255, 255, 255, .12); }
 
 /* ---------- Sticky mobile call button ---------- */
 .sticky-call {
